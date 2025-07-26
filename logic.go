@@ -54,9 +54,28 @@ func CheckCol(table [9][9]string) bool {
 	return isValid
 }
 
-// func CheckBox(rows []string) bool {
+func CheckBox(table [9][9]string) bool {
+	for vBox := 1; vBox < 4; vBox++ { // this var is gona be used as multiplier for the row index of each box
+		for hBox := 1; hBox < 4; hBox++ { // this var is gona be used as multiplier for the col index of each box
+			for num := '1'; num <= '9'; num++ {
+				counter := 0
+				for row := 1; row < 4; row++ {
+					for col := 1; col < 4; col++ {
+						if table[row*vBox][col*hBox] == string(num) {
+							counter++
+						}
 
-// }
+						if counter > 1 {
+							return false
+						}
+					}
+				}
+				counter = 0
+			}
+		}
+	}
+	return true
+}
 
 func PrintTable(table [9][9]string) {
 	for _, row := range table {

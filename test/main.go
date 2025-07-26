@@ -22,6 +22,7 @@ func main() {
 	}
 	table := piscine.CreateTable(rows)
 	isValid = piscine.CheckCol(table)
+	isValid = piscine.CheckBox(table)
 	if !isValid {
 		fmt.Println("Error")
 		return
