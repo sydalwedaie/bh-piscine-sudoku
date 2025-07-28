@@ -55,22 +55,22 @@ func CheckCol(table [9][9]string) bool {
 }
 
 func CheckBox(table [9][9]string) bool {
-	for vBox := 1; vBox < 4; vBox++ { // this var is gona be used as multiplier for the row index of each box
-		for hBox := 1; hBox < 4; hBox++ { // this var is gona be used as multiplier for the col index of each box
+	for boxRow := 0; boxRow < 3; boxRow++ {
+		for boxCol := 0; boxCol < 3; boxCol++ {
 			for num := '1'; num <= '9'; num++ {
 				counter := 0
-				for row := 1; row < 4; row++ {
-					for col := 1; col < 4; col++ {
-						if table[row*vBox][col*hBox] == string(num) {
+				for i := 0; i < 3; i++ {
+					for j := 0; j < 3; j++ {
+						row := boxRow*3 + i
+						col := boxCol*3 + j
+						if table[row][col] == string(num) {
 							counter++
-						}
-
-						if counter > 1 {
-							return false
+							if counter > 1 {
+								return false
+							}
 						}
 					}
 				}
-				counter = 0
 			}
 		}
 	}
@@ -215,13 +215,7 @@ func IsValid(table [9][9]string) bool {
 }
 
 func CopyTable(table [9][9]string) [9][9]string {
-	var copy [9][9]string
-	for i := range table {
-		for j := range table[i] {
-			copy[i][j] = table[i][j]
-		}
-	}
-	return copy
+	return table
 }
 
 func Solve(table [9][9]string) ([9][9]string, bool) {
