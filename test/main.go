@@ -9,6 +9,10 @@ import (
 
 func main() {
 	rows := os.Args[1:]
+	if len(rows) == 0 {
+		fmt.Println("Error")
+		return
+	}
 	isValid := true
 	isValid = piscine.CheckLen(rows)
 	if !isValid {
