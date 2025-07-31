@@ -3,31 +3,31 @@ package main
 import (
 	"fmt"
 	"os"
-
 	"piscine"
 )
 
 func main() {
 	rows := os.Args[1:]
-	if len(rows) == 0 {
+	if len(rows) < 9 {
 		fmt.Println("Error")
 		return
 	}
-	isValid := true
-	isValid = piscine.CheckLen(rows)
-	if !isValid {
+
+	if !piscine.CheckLen(rows) {
 		fmt.Println("Error")
 		return
 	}
-	isValid = piscine.CheckRow(rows)
-	if !isValid {
+	if !piscine.CheckRow(rows) {
 		fmt.Println("Error")
 		return
 	}
+
 	table := piscine.CreateTable(rows)
-	isValid = piscine.CheckCol(table)
-	isValid = piscine.CheckBox(table)
-	if !isValid {
+
+	if !piscine.CheckCol(table) {
+		return
+	}
+	if !piscine.CheckBox(table) {
 		fmt.Println("Error")
 		return
 	}
